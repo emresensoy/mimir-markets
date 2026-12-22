@@ -26,6 +26,8 @@ export interface CouncilConfig {
    */
   peerReadCycleCapUnits: bigint | null;
   llmThrottleMs: number;
+  /** Per-persona evaluation deadline (peer reads + evaluation), in ms. 0 disables. */
+  personaDeadlineMs: number;
 }
 
 export type CouncilConfigResult =
@@ -53,6 +55,7 @@ const FIELDS: readonly Field[] = [
   { key: "peerReadsPerPersona", env: "COUNCIL_PEER_READS_PER_PERSONA", fallback: 2, integer: true, max: 100 },
   { key: "peerReadDelayMs", env: "COUNCIL_PEER_READ_DELAY_MS", fallback: 15_000, integer: true, max: DAY_MS },
   { key: "llmThrottleMs", env: "COUNCIL_LLM_THROTTLE_MS", fallback: 8_000, integer: true, max: DAY_MS },
+  { key: "personaDeadlineMs", env: "COUNCIL_PERSONA_DEADLINE_MS", fallback: 120_000, integer: true, max: DAY_MS },
 ];
 
 interface UsdcField {
